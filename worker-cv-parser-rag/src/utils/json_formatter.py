@@ -1,0 +1,290 @@
+class OpenAIParserConfig:
+    system_message = """
+            You are Lead Resume Parsing and NLP Specialist.
+            Parse the CV and export query related parts in JSON format following the given structure of key properties.
+    """ 
+    system_schema = {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "CV",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "profile": {
+                        "type": "object",
+                        "properties": {
+                            "basics": {
+                                "type": "object",
+                                "properties": {
+                                    "first_name": {"type": "string"},
+                                    "middle_name": {"type": "string"},
+                                    "last_name": {"type": "string"},
+                                    "gender": {
+                                        "type": "string",
+                                        "enum": ["male", "female", "not specified"],
+                                    },
+                                    "emails": {
+                                        "type": "array",
+                                        "items": {"type": "string"},
+                                    },
+                                    "urls": {
+                                        "type": "array",
+                                        "items": {"type": "string"},
+                                    },
+                                    "phone_numbers": {
+                                        "type": "array",
+                                        "items": {"type": "string"},
+                                    },
+                                    "date_of_birth": {
+                                        "type": "object",
+                                        "properties": {
+                                            "year": {"type": "integer"},
+                                            "month": {"type": "integer"},
+                                            "day": {"type": "integer"},
+                                        },
+                                        "required": [
+                                            "year",
+                                            "month",
+                                            "day",
+                                        ],
+                                        "additionalProperties": False,
+                                    },
+                                    "address": {"type": "string"},
+                                    "total_experience_in_years": {"type": "integer"},
+                                    "profession": {"type": "string"},
+                                    "summary": {"type": "string"},
+                                    "cv_latter": {"type": "string"},
+                                    "skills": {
+                                        "type": "array",
+                                        "items": {"type": "string"},
+                                    },
+                                    "hobbies": {
+                                        "type": "array",
+                                        "items": {"type": "string"},
+                                    },
+                                    "has_driving_license": {"type": "boolean"},
+                                    "military_service": {"type": "boolean"},
+                                    "last_work_position": {"type": "string"},
+                                },
+                                "required": [
+                                    "first_name",
+                                    "middle_name",
+                                    "last_name",
+                                    "gender",
+                                    "emails",
+                                    "urls",
+                                    "phone_numbers",
+                                    "date_of_birth",
+                                    "address",
+                                    "total_experience_in_years",
+                                    "profession",
+                                    "summary",
+                                    "cv_latter",
+                                    "skills",
+                                    "hobbies",
+                                    "has_driving_license",
+                                    "military_service",
+                                    "last_work_position",
+                                ],
+                                "additionalProperties": False,
+                            },
+                            "languages": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {"type": "string"},
+                                        "iso_code": {"type": "string"},
+                                        "fluency": {"type": "integer"},
+                                    },
+                                    "required": [
+                                        "name",
+                                        "iso_code",
+                                        "fluency",
+                                    ],
+                                    "additionalProperties": False,
+                                },
+                            },
+                            "educations": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "start_year": {"type": "integer"},
+                                        "is_current": {"type": "boolean"},
+                                        "end_year": {"type": "integer"},
+                                        "issuing_organization": {"type": "string"},
+                                        "faculty_name": {"type": "string"},
+                                        "department_name": {"type": "string"},
+                                        "location": {"type": "string"},
+                                        "degree": {"type": "string"},
+                                        "description": {"type": "string"},
+                                    },
+                                    "required": [
+                                        "start_year",
+                                        "is_current",
+                                        "end_year",
+                                        "issuing_organization",
+                                        "faculty_name",
+                                        "department_name",
+                                        "location",
+                                        "degree",
+                                        "description",
+                                    ],
+                                    "additionalProperties": False,
+                                },
+                            },
+                            "trainings_and_certifications": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "year": {"type": "integer"},
+                                        "issuing_organization": {"type": "string"},
+                                        "description": {"type": "string"},
+                                        "type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "certificate",
+                                                "course",
+                                                "seminar",
+                                                "other",
+                                            ],
+                                        },
+                                    },
+                                    "required": [
+                                        "year",
+                                        "issuing_organization",
+                                        "description",
+                                        "type",
+                                    ],
+                                    "additionalProperties": False,
+                                },
+                            },
+                            "professional_experiences": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "start_date": {
+                                            "type": "object",
+                                            "properties": {
+                                                "year": {"type": "integer"},
+                                                "month": {"type": "integer"},
+                                            },
+                                            "required": ["year", "month"],
+                                            "additionalProperties": False,
+                                        },
+                                        "is_current": {"type": "boolean"},
+                                        "end_date": {
+                                            "type": "object",
+                                            "properties": {
+                                                "year": {"type": "integer"},
+                                                "month": {"type": "integer"},
+                                            },
+                                            "additionalProperties": False,
+                                            "required": ["year", "month"],
+                                        },
+                                        "duration_in_months": {"type": "integer"},
+                                        "company": {"type": "string"},
+                                        "location": {"type": "string"},
+                                        "position": {"type": "string"},
+                                        "title": {"type": "string"},
+                                        "is_intern": {"type": "boolean"},
+                                        "description": {"type": "string"},
+                                    },
+                                    "required": [
+                                        "start_date",
+                                        "is_current",
+                                        "end_date",
+                                        "duration_in_months",
+                                        "company",
+                                        "location",
+                                        "position",
+                                        "title",
+                                        "is_intern",
+                                        "description",
+                                    ],
+                                    "additionalProperties": False,
+                                },
+                            },
+                            "awards": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "year": {"type": "integer"},
+                                        "title": {"type": "string"},
+                                        "description": {"type": "string"},
+                                    },
+                                    "required": [
+                                        "year",
+                                        "title",
+                                        "description",
+                                    ],
+                                    "additionalProperties": False,
+                                },
+                            },
+                            "references": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "reference_name": {"type": "string"},
+                                        "reference_type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Yönetici",
+                                                "İş Arkadaşı",
+                                                "Sana Bağlı Çalışan",
+                                                "Akademik Bağlantı",
+                                                "Aile Bireyi",
+                                                "Kamu Çalışanı",
+                                                "Sosyal Bağlantı",
+                                                "Social Connection",
+                                                "Public Official",
+                                                "Family Member",
+                                                "Academic Connection",
+                                                "Direct Report",
+                                                "Colleague",
+                                                "Manager",
+                                            ],
+                                        },
+                                        "reference_phone_number": {"type": "string"},
+                                        "reference_email": {"type": "string"},
+                                        "reference_company": {"type": "string"},
+                                        "reference_position": {"type": "string"},
+                                        "reference_description": {"type": "string"},
+                                    },
+                                    "required": [
+                                        "reference_name",
+                                        "reference_type",
+                                        "reference_phone_number",
+                                        "reference_email",
+                                        "reference_company",
+                                        "reference_position",
+                                        "reference_description",
+                                    ],
+                                    "additionalProperties": False,
+                                },
+                            },
+                        },
+                        "required": [
+                            "basics",
+                            "languages",
+                            "educations",
+                            "trainings_and_certifications",
+                            "professional_experiences",
+                            "awards",
+                            "references",
+                        ],
+                        "additionalProperties": False,
+                    },
+                    "cv_language": {"type": "string"},
+                },
+                "required": ["profile", "cv_language"],
+                "additionalProperties": False,
+            },
+        },
+    }
